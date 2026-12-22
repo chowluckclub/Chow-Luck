@@ -15,7 +15,7 @@
   .modalContent {
     background: #f7f1e8;
     padding: 20px;
-    border-radius: 16px;
+    border-radius: 12px;
     box-shadow: 0 12px 40px rgba(59, 35, 19, 0.18);
     width: 90%;
     max-width: 700px;
@@ -45,7 +45,7 @@
   
   .hitCard {
     background-color: #fff;
-    border-radius: 8px;
+    border-radius: 6px;
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     padding: 20px;
     margin-bottom: 10px;
@@ -63,7 +63,7 @@
     margin-top: 10px;
     background-color: #ef9c42;
     color: #3b2313;
-    border-radius: 999px;
+    border-radius: 15px;
     text-decoration: none;
     font-weight: bold;
   }
@@ -83,7 +83,7 @@
     flex-grow: 1; /* Allows the input to expand and fill the available space */
     padding: 12px 20px; /* Increased padding for a better visual appearance */
     border: 2px solid #ddd; /* Softer border color */
-    border-radius: 8px;
+    border-radius: 6px;
     font-size: 16px;
     outline: none;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Soft shadow for depth */
@@ -112,7 +112,7 @@
     color: #3b2313;
     border: 2px solid #ef9c42;
     border-left: none; /* Makes the button flush with the input */
-    border-radius: 0 8px 8px 0;
+    border-radius: 0 6px 6px 0;
     cursor: pointer;
     font-size: 16px;
     transition: background-color 0.3s; /* Smooth transition for hover effect */

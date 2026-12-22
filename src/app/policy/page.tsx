@@ -7,7 +7,7 @@ const Container = styled.div`
   margin-left: auto;
   margin-right: auto;
   padding: 30px 40px;
-  border-radius: 12px;
+  border-radius: 9px;
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
   color: #3b2313;
   background: #ffffff;

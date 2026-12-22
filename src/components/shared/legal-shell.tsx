@@ -7,7 +7,7 @@ export const LegalContainer = styled.div`
   max-width: 800px;
   margin: 40px auto 50px;
   padding: 32px 28px;
-  border-radius: 24px;
+  border-radius: 18px;
   background: #ffffff;
   box-shadow: 0 8px 24px rgba(59, 35, 19, 0.08);
   color: #3b2313;

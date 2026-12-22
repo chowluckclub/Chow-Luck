@@ -8,7 +8,7 @@ const Form = styled.form`
   margin: 40px auto;
   padding: 25px;
   background: #ffffff;
-  border-radius: 12px;
+  border-radius: 9px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   font-family: var(--font-urbanist), ui-sans-serif, system-ui, sans-serif;
 `;
@@ -28,7 +28,7 @@ const Input = styled.input`
   width: 100%;
   padding: 12px;
   border: 2px solid #ddd;
-  border-radius: 8px;
+  border-radius: 6px;
   box-sizing: border-box;
   transition: border-color 0.3s ease;
 
@@ -42,7 +42,7 @@ const Textarea = styled.textarea`
   width: 100%;
   padding: 12px;
   border: 2px solid #ddd;
-  border-radius: 8px;
+  border-radius: 6px;
   box-sizing: border-box;
   transition: border-color 0.3s ease;
   height: 120px;
@@ -62,7 +62,7 @@ const Button = styled.button<ButtonProps>`
   padding: 15px;
   background: ${props => (props.loading ? '#bbb' : '#EF9C42')};
   border: none;
-  border-radius: 8px;
+  border-radius: 6px;
   color: #3b2313;
   font-size: 16px;
   font-weight: bold;

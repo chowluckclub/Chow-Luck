@@ -22,7 +22,7 @@ const NewsLetter = () => {
                 <input
                   type="email"
                   name="EMAIL"
-                  className="w-full rounded-full border border-gray300 bg-cream px-5 py-3 focus:border-brand focus:outline-none"
+                  className="w-full rounded-[18.75px] border border-gray300 bg-cream px-5 py-3 focus:border-brand focus:outline-none"
                   placeholder="Enter email address"
                   id="mce-EMAIL"
                 />

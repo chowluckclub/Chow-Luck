@@ -10,7 +10,7 @@ const FloatingContact = () => {
     <>
       <div className="fixed bottom-16 right-0 z-30 flex flex-col gap-2">
         <button
-          className="flex flex-row-reverse items-center rounded-l-full bg-brand p-3 text-ink transition-all duration-300"
+          className="flex flex-row-reverse items-center rounded-l-[18px] bg-brand p-3 text-ink transition-all duration-300"
           onMouseEnter={() => setHoveredPhone(true)}
           onMouseLeave={() => setHoveredPhone(false)}>
           <svg
@@ -37,7 +37,7 @@ const FloatingContact = () => {
       </div>
       <div className="fixed bottom-4 right-0 z-30 flex flex-col gap-2">
         <button
-          className="flex flex-row-reverse items-center rounded-l-full bg-brand p-3 text-ink transition-all duration-300"
+          className="flex flex-row-reverse items-center rounded-l-[18px] bg-brand p-3 text-ink transition-all duration-300"
           onMouseEnter={() => setHoveredMail(true)}
           onMouseLeave={() => setHoveredMail(false)}>
           <svg

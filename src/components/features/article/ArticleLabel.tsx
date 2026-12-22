@@ -9,7 +9,7 @@ export const ArticleLabel = ({ children, className, ...props }: ArticleLabelProp
   return (
     <span
       className={twMerge(
-        'rounded-full bg-ink px-2.5 py-1 text-2xs font-semibold uppercase leading-none tracking-widest text-white',
+        'rounded-[8.625px] bg-ink px-2.5 py-1 text-2xs font-semibold uppercase leading-none tracking-widest text-white',
         className,
       )}
       {...props}>

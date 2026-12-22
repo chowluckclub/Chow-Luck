@@ -65,13 +65,16 @@
 }
 
 .clc-chip {
-  @apply inline-flex items-center rounded-full bg-brand/15 px-2.5 py-1 text-2xs font-semibold uppercase tracking-widest text-cocoa;
+  @apply inline-flex items-center bg-brand/15 px-2.5 py-1 text-2xs font-semibold uppercase tracking-widest text-cocoa;
+  border-radius: 8.625px;
 }
 
 .clc-btn {
-  @apply inline-flex items-center justify-center rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-cocoa hover:text-white;
+  @apply inline-flex items-center justify-center bg-brand px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-cocoa hover:text-white;
+  border-radius: 15px;
 }
 
 .clc-btn-dark {
-  @apply inline-flex items-center justify-center rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-cocoa;
+  @apply inline-flex items-center justify-center bg-ink px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-cocoa;
+  border-radius: 15px;
 }
