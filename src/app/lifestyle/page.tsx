@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { ArticleTileGrid } from '@src/components/features/article';
 import NoData from '@src/components/features/noData';
 import { Container } from '@src/components/shared/container';
+import { PageHeader } from '@src/components/shared/page-header';
 import { PageBlogPostOrder } from '@src/lib/__generated/sdk';
 import { getContentfulContext } from '@src/lib/contentful';
 import { seoToMetadata } from '@src/lib/seo';
@@ -53,30 +54,37 @@ export default async function LifestylePage({
 
   return (
     <>
-      <Container className="navMargin flex flex-col items-center">
-        <h1>Lifestyle</h1>
-        <p>{totalPosts} results</p>
+      <Container className="pt-10">
+        <PageHeader
+          eyebrow="Stories"
+          title="Lifestyle"
+          description={`${totalPosts} local stories beyond the plate.`}
+        />
+        <div className="mt-6 flex justify-center gap-3">
+          <Link href="/food" className="clc-btn-dark">
+            Food
+          </Link>
+          <Link href="/lifestyle" className="clc-btn">
+            Lifestyle
+          </Link>
+        </div>
       </Container>
-      <Container className="my-8 md:mb-10 lg:mb-16">
+      <Container className="my-10 md:mb-16">
         {posts.length === 0 && <NoData text="There is no lifestyle post found" />}
-        <ArticleTileGrid className="md:grid-cols-2 lg:grid-cols-3" articles={posts} />
+        <ArticleTileGrid articles={posts} />
 
         {totalPages > 1 && (
-          <div className="flex justify-center mt-8 gap-2">
+          <div className="mt-10 flex justify-center gap-2">
             {currentPage > 1 && (
-              <Link
-                href={`/lifestyle?page=${currentPage - 1}`}
-                className="px-4 py-2 border rounded hover:bg-gray-100">
+              <Link href={`/lifestyle?page=${currentPage - 1}`} className="clc-btn-dark">
                 Previous
               </Link>
             )}
-            <span className="px-4 py-2">
+            <span className="px-4 py-2 text-sm text-gray600">
               Page {currentPage} of {totalPages}
             </span>
             {currentPage < totalPages && (
-              <Link
-                href={`/lifestyle?page=${currentPage + 1}`}
-                className="px-4 py-2 border rounded hover:bg-gray-100">
+              <Link href={`/lifestyle?page=${currentPage + 1}`} className="clc-btn">
                 Next
               </Link>
             )}

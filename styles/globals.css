@@ -11,46 +11,67 @@
 @source '../src/**/*.{js,ts,jsx,tsx}';
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-gray100 text-sm text-gray800 md:text-sm;
+    @apply bg-cream text-sm text-ink md:text-base;
   }
 
   .h1,
   h1 {
-    @apply text-xl font-semibold leading-tighter md:text-5xl;
+    @apply text-3xl font-semibold leading-tighter text-ink md:text-5xl;
   }
 
   .h2,
   h2 {
-    @apply text-2xl font-semibold leading-tight md:text-4xl;
+    @apply text-2xl font-semibold leading-tight text-ink md:text-4xl;
   }
 
   .h3,
   h3 {
-    @apply text-lg font-semibold leading-relaxed md:text-3xl;
+    @apply text-lg font-semibold leading-snug text-ink md:text-2xl;
   }
 
   .h4,
   h4 {
-    @apply text-xs font-semibold leading-normal md:text-base;
+    @apply text-sm font-semibold leading-normal text-ink md:text-base;
   }
 
   p {
-    @apply font-normal text-xl leading-snug tracking-snug text-gray600 md:leading-normal;
+    @apply font-normal text-base leading-relaxed tracking-snug text-gray600 md:text-lg;
+  }
+
+  a {
+    @apply transition-colors;
   }
 }
 
 .swiper-pagination-bullet-active {
-  background: var(--color-primary) !important;
+  background: var(--color-brand) !important;
 }
 
 #mc_embed_signup {
-  background: #fff;
+  background: transparent;
   clear: left;
-  font: 14px Helvetica, Arial, sans-serif;
-  width: 600px;
+  font: inherit;
+  width: 100%;
+  max-width: 36rem;
 }
 
 .navMargin {
   margin-top: 0;
+}
+
+.clc-chip {
+  @apply inline-flex items-center rounded-full bg-brand/15 px-2.5 py-1 text-2xs font-semibold uppercase tracking-widest text-cocoa;
+}
+
+.clc-btn {
+  @apply inline-flex items-center justify-center rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-cocoa hover:text-white;
+}
+
+.clc-btn-dark {
+  @apply inline-flex items-center justify-center rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-cocoa;
 }

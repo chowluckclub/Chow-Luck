@@ -1,12 +1,12 @@
 'use client';
 
-import React from 'react';
 import { ReactNode } from 'react';
-import Header from '../header';
-import V2Footer from '../footer/v2_footer'
-import GoogleAnalytics from '@src/components/GoogleAnalytics';
 import { ToastContainer } from 'react-toastify';
+
+import GoogleAnalytics from '@src/components/GoogleAnalytics';
 import FloatingContact from '@src/components/shared/floating-icons';
+import V2Footer from '../footer/v2_footer';
+import Header from '../header';
 
 interface LayoutPropsInterface {
   children: ReactNode;
@@ -18,7 +18,7 @@ export const Layout = ({ children }: LayoutPropsInterface) => {
       <ToastContainer />
       <Header />
       <GoogleAnalytics />
-      <div className="pt-24 md:pt-28 lg:pt-52">{children}</div>
+      <div className="pt-[4.75rem] md:pt-[5.5rem]">{children}</div>
       <FloatingContact />
       <V2Footer />
     </>

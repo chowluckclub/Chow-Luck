@@ -21,6 +21,7 @@ const nextConfig: NextConfig = {
     styledComponents: true,
   },
   images: {
+    dangerouslyAllowLocalIP: process.env.ALLOW_LOCAL_IMAGE_IP === '1',
     remotePatterns: [
       { protocol: 'https', hostname: 'images.ctfassets.net' },
       { protocol: 'https', hostname: 'images.eu.ctfassets.net' },

@@ -34,17 +34,20 @@ export default function GalleryIndex({ gallery }: { gallery: any[] }) {
 
   return (
     <>
-      <Container className="navMargin flex flex-col items-center">
-        <h1>Gallery</h1>
-        <p>{gallery.length} results</p>
+      <Container className="pt-10">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="clc-chip mb-4">Photos</p>
+          <h1>Gallery</h1>
+          <p className="mt-3">{gallery.length} collections from around Auckland.</p>
+        </div>
       </Container>
-      <Container className="my-8 md:mb-10 lg:mb-16">
+      <Container className="my-10 md:mb-16">
         {gallery.length > 0 ? (
           <div className="grid grid-cols-12 gap-5">
             {gallery.map((item: any, itemIndex: number) => {
               return (
-                <div key={itemIndex} className="rounded-xl overflow-hidden bg-colorWhite col-span-12 cursor-pointer p-4">
-                  <p className="h3 mb-2 text-colorBlack md:mb-3 text-xl font-semibold text-gray-800 text-center">
+                <div key={itemIndex} className="col-span-12 cursor-pointer overflow-hidden rounded-3xl bg-white p-5 shadow-sm">
+                  <p className="mb-4 text-center text-xl font-semibold text-ink">
                     {item.title}
                   </p>
                   <div className="grid grid-cols-12 gap-5">
@@ -76,7 +79,7 @@ export default function GalleryIndex({ gallery }: { gallery: any[] }) {
                   <div className="text-center text-lg mt-5">
                     <Link
                       href={`/gallery/${item.slug}`}
-                      className="bg-[#FEAB01] text-colorWhite font-medium py-2 px-5 rounded-xl overflow-hidden col-span-12 cursor-pointer">
+                      className="clc-btn">
                       View All
                     </Link>
                   </div>

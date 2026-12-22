@@ -40,18 +40,18 @@ export default async function AppPage() {
               {...app.sideImage}
             />
             <div className="lg:max-w-lg">
-              <p className="text-[#0C141C] text-pretty text-4xl font-semibold tracking-tight sm:text-5xl">
+              <p className="text-ink text-pretty text-4xl font-semibold tracking-tight sm:text-5xl">
                 ChowLuckCard
               </p>
               <p className=" text-yellow-600 text-lg/8">
-                <span className="text-[#FEAB01]">Powered by</span> Chow Luck Club
+                <span className="text-brand">Powered by</span> Chow Luck Club
               </p>
               <div className="my-2">
                 <CtfRichText json={app.description?.json} links={app.description?.links} />
               </div>
-              <div className="text-base/6.5 text-gray-600 mt-3 max-w-xl space-y-8 lg:max-w-none">
+              <div className="text-base/6.5 text-gray600 mt-3 max-w-xl space-y-8 lg:max-w-none">
                 <div className="relative items-center justify-between">
-                  <div className="flex flex-col text-gray-900 font-semibold">
+                  <div className="flex flex-col text-ink font-semibold">
                     Click the icons below to discover more about our restaurant partners, their
                     exciting deals, and ongoing special promotions.
                     <div className="flex gap-x-2 mt-3">
@@ -65,7 +65,7 @@ export default async function AppPage() {
                   </div>
                 </div>
               </div>
-              <div className="text-gray-600 mt-4 flex max-w-xl flex-col items-center space-y-6 lg:max-w-none lg:flex-row lg:space-x-6 lg:space-y-0">
+              <div className="text-gray600 mt-4 flex max-w-xl flex-col items-center space-y-6 lg:max-w-none lg:flex-row lg:space-x-6 lg:space-y-0">
                 {app.appleAppUrl && app.androidAppUrl && (
                   <>
                     <Link href={app.appleAppUrl}>

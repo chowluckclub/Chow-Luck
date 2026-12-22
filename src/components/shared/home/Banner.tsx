@@ -31,12 +31,12 @@ const Banner = (props: Props) => {
                 images.length > 0 && images.map((image, index) => {
                     if (!image.image) return
                     return (
-                        <SwiperSlide key={index} className='rounded-xl overflow-hidden'>
+                        <SwiperSlide key={index} className='overflow-hidden rounded-3xl'>
                             <Link href={`${image.redirectUrl ? image.redirectUrl : ''}`} target={image.redirectUrl ? '_blank' : '_self'}>
-                                <div className='h-[180px] sm:h-[200px] md:h-[400px] lg:h-[600px] relative'>
+                                <div className='relative h-[180px] sm:h-[220px] md:h-[380px] lg:h-[520px]'>
                                     <CtfImage 
                                         nextImageProps={{
-                                            className: 'w-full h-full object-fill md:object-cover',
+                                            className: 'h-full w-full object-cover',
                                         }}
                                         {...image.image}
                                     />

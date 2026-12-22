@@ -15,8 +15,8 @@ export const metadata: Metadata = {
   description:
     'Chow Luck Club is a digital platform designed to help users discover great restaurants, products, and businesses in Auckland.',
   icons: {
-    icon: '/favicons/favicon.ico',
-    apple: '/favicons/favicon.ico',
+    icon: '/favicons/favicon-32.png',
+    apple: '/favicons/apple-touch-icon.png',
   },
 };
 

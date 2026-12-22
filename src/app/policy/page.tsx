@@ -9,8 +9,9 @@ const Container = styled.div`
   padding: 30px 40px;
   border-radius: 12px;
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-  color: #e0e0e0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #3b2313;
+  background: #ffffff;
+  font-family: var(--font-urbanist), ui-sans-serif, system-ui, sans-serif;
   margin-bottom: 50px;
 `;
 

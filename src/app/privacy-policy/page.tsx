@@ -4,7 +4,7 @@ export const metadata: Metadata = { title: 'Privacy Policy' };
 
 const Page = () => {
   return (
-    <div className="text-gray-200 navMargin mx-auto mb-12 max-w-3xl rounded-xl p-6 font-sans shadow-lg md:p-8">
+    <div className="navMargin mx-auto mb-12 max-w-3xl rounded-3xl bg-white p-6 text-ink shadow-sm md:p-8">
       <header className="mb-8">
         <div className="mb-6 flex justify-center">
           <div className="h-24 w-24">

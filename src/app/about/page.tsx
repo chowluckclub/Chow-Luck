@@ -23,7 +23,7 @@ export default async function AboutPage() {
   }
 
   return (
-    <LegalContainer className="navMargin">
+    <LegalContainer className="navMargin mt-8">
       <LegalTitle>About Us</LegalTitle>
       <CtfRichText json={page.aboutUs.description.json} links={page.aboutUs.description?.links} />
     </LegalContainer>

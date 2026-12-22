@@ -5,7 +5,7 @@ import Image from 'next/image';
 
 export default function RecentPost({ post }) {
   return (
-    <a href={`/${post.slug}`} className="flex space-x-4 hover:bg-[#1F242F]/10 py-4 px-4 cursor-pointer group">
+    <a href={`/${post.slug}`} className="flex space-x-4 hover:bg-brand/10 py-4 px-4 cursor-pointer group">
       <Image
         src={post.featuredImage.url}
         alt={post.featuredImage.alt}
@@ -17,7 +17,7 @@ export default function RecentPost({ post }) {
         <div className="text-gray-500 flex items-center space-x-2 text-sm">
           <p><PublishedDateAndReadingTime date={post.publishedDate} /></p>
         </div>
-        <p className="text-orange-500 mt-1 text-[15px] group-hover:underline">
+        <p className="mt-1 text-[15px] text-cocoa group-hover:underline">
           {post.title}
         </p>
       </div>

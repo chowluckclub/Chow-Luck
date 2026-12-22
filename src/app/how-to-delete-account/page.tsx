@@ -4,7 +4,7 @@ export const metadata: Metadata = { title: "How to Delete Your ChowLuckCard Acco
 
 const Page = () => {
   return (
-    <div className="max-w-3xl mx-auto p-6 md:p-8 rounded-xl shadow-lg text-gray-200 font-sans mb-12 navMargin">
+    <div className="navMargin mx-auto mb-12 max-w-3xl rounded-3xl bg-white p-6 text-ink shadow-sm md:p-8">
       <div className="mb-6 flex justify-center">
         <div className="h-48 w-48 md:h-60 md:w-60">
           <img
