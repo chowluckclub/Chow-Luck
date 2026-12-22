@@ -100,8 +100,8 @@ const Header = () => {
             </svg>
           </button>
           <span className="hidden md:contents">
-            <Link href="/contact" className="clc-btn">
-              Contact
+            <Link href="/#newsletter" className="clc-btn">
+              Subscribe
             </Link>
           </span>
           <HamburgerMenu />

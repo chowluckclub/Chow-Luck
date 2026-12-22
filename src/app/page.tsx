@@ -136,7 +136,7 @@ export default async function HomePage() {
         {page?.aboutUs && <AboutUs content={page.aboutUs} />}
       </Container>
 
-      <Container className="mt-14">
+      <Container className="mt-14 scroll-mt-28" id="newsletter">
         <div className="rounded-3xl bg-white px-6 py-12 text-center shadow-sm">
           <NewsLetter />
         </div>
