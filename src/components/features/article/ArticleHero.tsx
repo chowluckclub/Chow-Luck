@@ -1,6 +1,7 @@
 'use client';
 
 import { useContentfulInspectorMode } from '@contentful/live-preview/react';
+import Image from 'next/image';
 import { twMerge } from 'tailwind-merge';
 
 import { ArticleLabel } from '@src/components/features/article/ArticleLabel';
@@ -8,6 +9,15 @@ import { CtfImage } from '@src/components/features/contentful';
 import { FormatDate } from '@src/components/shared/format-date';
 import { PageBlogPostFieldsFragment } from '@src/lib/__generated/sdk';
 import ArticleSocialShare from './ArticleSocialShare';
+
+const LOCAL_ARTICLE_COVERS: Record<string, { src: string; alt: string; width: number; height: number }> = {
+  'eatropolis-brings-the-best-of-aucklands-food-scene-under-one-roof': {
+    src: '/brand/eatropolis-cover.jpg',
+    alt: 'Eatropolis entrance at Shed 10',
+    width: 1024,
+    height: 682,
+  },
+};
 
 interface ArticleHeroProps {
   article: PageBlogPostFieldsFragment;
@@ -23,6 +33,7 @@ export const ArticleHero = ({
   const inspectorProps = useContentfulInspectorMode({ entryId: article.sys.id });
   const { title, shortDescription, publishedDate, slug } = article;
   const category = article.blogPostType || article.cuisineType?.filter(Boolean)[0] || 'Story';
+  const localCover = slug ? LOCAL_ARTICLE_COVERS[slug] : undefined;
 
   return (
     <div
@@ -33,15 +44,26 @@ export const ArticleHero = ({
       <div
         className={twMerge('bg-gray200', isReversedLayout ? 'lg:order-2' : '')}
         {...inspectorProps({ fieldId: 'featuredImage' })}>
-        {article.featuredImage && (
-          <CtfImage
-            nextImageProps={{
-              className: 'h-full min-h-[240px] w-full object-cover lg:min-h-[420px]',
-              priority: true,
-              sizes: undefined,
-            }}
-            {...article.featuredImage}
+        {localCover ? (
+          <Image
+            src={localCover.src}
+            alt={localCover.alt}
+            width={localCover.width}
+            height={localCover.height}
+            priority
+            className="h-full min-h-[240px] w-full object-cover lg:min-h-[420px]"
           />
+        ) : (
+          article.featuredImage && (
+            <CtfImage
+              nextImageProps={{
+                className: 'h-full min-h-[240px] w-full object-cover lg:min-h-[420px]',
+                priority: true,
+                sizes: undefined,
+              }}
+              {...article.featuredImage}
+            />
+          )
         )}
       </div>
 
