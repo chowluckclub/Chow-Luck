@@ -4,7 +4,6 @@ import { ArticleTileGrid } from '@src/components/features/article';
 import { CtfImage } from '@src/components/features/contentful';
 import { Container } from '@src/components/shared/container';
 import AboutUs from '@src/components/shared/home/AboutUs';
-import HomeBanner from '@src/components/shared/home/Banner';
 import NewsLetter from '@src/components/shared/home/NewsLetter';
 import Partners from '@src/components/shared/home/Partners';
 import { SectionHeading } from '@src/components/shared/section-heading';
@@ -74,10 +73,6 @@ export default async function HomePage() {
 
   return (
     <>
-      <Container className="pt-6">
-        <HomeBanner />
-      </Container>
-
       <Container className="mt-10">
         <SectionHeading title="Featured story" />
         <Link href={`/${featured.slug}`} className="group grid overflow-hidden rounded-3xl bg-white shadow-sm lg:grid-cols-2">
