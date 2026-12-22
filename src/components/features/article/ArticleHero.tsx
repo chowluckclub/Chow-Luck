@@ -1,5 +1,6 @@
+'use client';
+
 import { useContentfulInspectorMode } from '@contentful/live-preview/react';
-import { useTranslation } from 'next-i18next';
 import { twMerge } from 'tailwind-merge';
 
 import { ArticleAuthor } from '@src/components/features/article/ArticleAuthor';
@@ -19,7 +20,6 @@ export const ArticleHero = ({
   isFeatured,
   isReversedLayout = false,
 }: ArticleHeroProps) => {
-  const { t } = useTranslation();
   const inspectorProps = useContentfulInspectorMode({ entryId: article.sys.id });
 
   const { title, shortDescription, publishedDate, slug } = article;
@@ -48,7 +48,7 @@ export const ArticleHero = ({
                 'ml-auto pl-2 lg:absolute lg:top-8 xl:top-12',
                 isReversedLayout ? 'lg:left-6 xl:left-12' : 'lg:right-6 xl:right-12',
               )}>
-              {t('article.featured')}
+              featured
             </ArticleLabel>
           )}
           <div

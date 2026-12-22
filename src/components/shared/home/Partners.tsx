@@ -1,3 +1,5 @@
+'use client';
+
 /* eslint-disable import/no-unresolved */
 import { Pagination, Autoplay } from 'swiper/modules';
 import { CtfImage } from '@src/components/features/contentful';

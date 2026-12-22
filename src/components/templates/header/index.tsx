@@ -1,8 +1,9 @@
+'use client';
+
 import React, { useState } from 'react';
 import HeaderStyles from '@src/styles/Header.module.css';
 import Link from 'next/link';
-import { useRouter } from 'next/router';
-import LogoWord from './wordLogoBlack.svg';
+import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import Search from '@src/components/features/Search';
 import HamburgerMenu from './hamburgerMenu';
@@ -16,7 +17,7 @@ const urbanist = Urbanist({ subsets: ['latin'], variable: '--font-urbanist' });
 const Header = () => {
   const [isSearchModalOpen, setSearchModalOpen] = useState(false);
 
-  const router = useRouter();
+  const pathname = usePathname();
 
   return (
     <>
@@ -29,14 +30,21 @@ const Header = () => {
             <div
               className={`${HeaderStyles.header__logoContainerLink}`}
               aria-label="Navigate to home page">
-              <LogoWord className={HeaderStyles.header__logoName} />
+              <Image
+                src="/wordLogoBlack.svg"
+                alt="Chow Luck Club"
+                width={200}
+                height={48}
+                className={HeaderStyles.header__logoName}
+                priority
+              />
             </div>
           </Link>
           <Link href="/" className="hidden lg:block">
             <div
               aria-label="Navigate to home page"
               className={`${HeaderStyles.header__logoContainerLinkWord} ${
-                router.pathname === '/' ? HeaderStyles.active : ''
+                pathname === '/' ? HeaderStyles.active : ''
               }`}>
               Home
             </div>
@@ -45,7 +53,7 @@ const Header = () => {
             {({ open, close }) => ( 
               <>
                 <PopoverButton className={`flex gap-x-3 cursor-pointer !shadow-none ${HeaderStyles.header__logoContainerLinkWord} ${
-                    (router.pathname === '/food' || router.pathname === '/lifestyle') ? HeaderStyles.active : ''
+                    (pathname === '/food' || pathname === '/lifestyle') ? HeaderStyles.active : ''
                   }`}>
                   <span>Blogs</span>
                     <svg className={'w-6 h-6 transition-transform' + (open ? ' rotate-180' : '') } fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -59,7 +67,7 @@ const Header = () => {
                     <div
                       aria-label="Navigate to food page"
                       className={`font-medium p-3 px-5 text-xl hover:bg-gray100 ${urbanist.variable} font-sans ${
-                        router.pathname === '/food' ? HeaderStyles.active : ''
+                        pathname === '/food' ? HeaderStyles.active : ''
                       }`}>
                       Food
                     </div>
@@ -70,7 +78,7 @@ const Header = () => {
                     <div
                       aria-label="Navigate to lifestyle page"
                       className={`font-medium p-3 px-5 text-xl hover:bg-gray100 ${urbanist.variable} font-sans ${
-                        router.pathname === '/lifestyle' ? HeaderStyles.active : ''
+                        pathname === '/lifestyle' ? HeaderStyles.active : ''
                       }`}>
                       Lifestyle
                     </div>
@@ -83,7 +91,7 @@ const Header = () => {
             <div
               aria-label="Navigate to about page"
               className={`${HeaderStyles.header__logoContainerLinkWord} ${
-                router.pathname === '/about' ? HeaderStyles.active : ''
+                pathname === '/about' ? HeaderStyles.active : ''
               }`}>
               About
             </div>
@@ -92,7 +100,7 @@ const Header = () => {
             <div
               aria-label="Navigate to about page"
               className={`${HeaderStyles.header__logoContainerLinkWord} ${
-                router.pathname === '/gallery' ? HeaderStyles.active : ''
+                pathname === '/gallery' ? HeaderStyles.active : ''
               }`}>
               Gallery
             </div>
@@ -101,7 +109,7 @@ const Header = () => {
             <div
               aria-label="Navigate to about page"
               className={`${HeaderStyles.header__logoContainerLinkWord} ${
-                router.pathname === '/events' ? HeaderStyles.active : ''
+                pathname === '/events' ? HeaderStyles.active : ''
               }`}>
               Events
             </div>
@@ -110,7 +118,7 @@ const Header = () => {
             <div
               aria-label="Navigate to about page"
               className={`${HeaderStyles.header__logoContainerLinkWord} ${
-                router.pathname === '/app' ? HeaderStyles.active : ''
+                pathname === '/app' ? HeaderStyles.active : ''
               }`}>
               App
             </div>

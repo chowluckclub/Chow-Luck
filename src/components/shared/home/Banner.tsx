@@ -1,3 +1,5 @@
+'use client';
+
 /* eslint-disable import/no-unresolved */
 import { EffectFade, Pagination, Autoplay } from 'swiper/modules';
 /* eslint-disable import/no-unresolved */

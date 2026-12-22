@@ -3,7 +3,7 @@ import { twMerge } from 'tailwind-merge';
 
 import { ImageFieldsFragment } from '@src/lib/__generated/sdk';
 
-interface ImageProps extends Omit<ImageFieldsFragment, '__typename'> {
+interface ImageProps extends Partial<Omit<ImageFieldsFragment, '__typename'>> {
   nextImageProps?: Omit<NextImageProps, 'src' | 'alt'>;
 }
 
