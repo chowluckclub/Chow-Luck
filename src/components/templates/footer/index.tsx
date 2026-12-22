@@ -1,7 +1,8 @@
-import WordLogo from '../header/wordLogo.svg';
+'use client';
+
+import Image from 'next/image';
 import EmailSubscription from '@src/components/features/emailSubscription';
 import FollowUs from './FollowUs';
-import Image from 'next/image';
 import Link from 'next/link';
 import styled from 'styled-components';
 import honda from './honda.png';
@@ -49,7 +50,7 @@ const Footer = () => {
     <FooterColor>
       <FooterContainer className="flex-column">
         <div className="pt-6 md:pt-0">
-          <WordLogo />
+          <Image src="/wordLogo.svg" alt="Chow Luck Club" width={200} height={48} />
         </div>
         <div className="grid grid-cols-3 md:mt-6 md:gap-10 lg:gap-16">
           <div className="col-span-3 md:order-1 md:col-span-2">

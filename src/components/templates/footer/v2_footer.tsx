@@ -1,128 +1,146 @@
-import styled from 'styled-components';
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
-import FollowUs from './FollowUs';
-import Logo from './clc_bear_logo.png'
 
-const FooterColor = styled.footer`
-  background-color: #e08c54;
-`;
+import facebook from './facebook.png';
+import instagram from './instagram.png';
+import tiktok from './tiktok.png';
+import youtube from './youtube.png';
 
-const FooterContainer = styled.div`
-  margin: auto;
-  margin-top: 40px;
-  padding: 0 32px 27px;
-  max-width: 1440px;
-
-  @media (min-width: 768px) {
-    padding: 0 87px 37px;
-  }
-`;
-
-const TextP = styled.p`
-  font-size: 15px;
-  color: white;
-  @media (min-width: 1024px) {
-    font-size: 20px;
-  }
-`;
-
-const Title = styled.h4`
-  text-transform: uppercase;
-  margin-bottom: 1rem;
-`;
+const FOLLOW_LINKS = [
+  { href: 'https://www.facebook.com/chowluckclub', src: facebook, alt: 'Facebook' },
+  { href: 'https://www.tiktok.com/@chowluckclub', src: tiktok, alt: 'TikTok' },
+  { href: 'https://www.instagram.com/chowluckclub', src: instagram, alt: 'Instagram' },
+  { href: 'https://www.youtube.com/@chowluckclub', src: youtube, alt: 'YouTube' },
+];
 
 const V2Footer = () => {
-    return (
-        <FooterColor>
-            <div className="flex flex-col lg:flex-row gap-16 py-12 md:py-16 mx-auto max-w-8xl px-4 border-b border-[#1F242F]">
-                <div className='flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-8 justify-end'>
-                    <div className='flex-none w-full'>
-                        <Image src={Logo} width={200} height={200} alt="logo" />
-                    </div>
-                    <div>
-                        <h5 className="text-2xl font-bold text-colorBlack mb-4">Quick Links</h5>
-                        <ul className="space-y-3">
-                            <li className='hover:text-gray200 text-colorWhite text-lg gap-x-2'>
-                                <Link href="/about">About Us</Link>
-                            </li>
-                            <li className='hover:text-gray200 text-colorWhite text-lg gap-x-2'>
-                                <Link href="/advertising">
-                                    Advertising
-                                </Link>
-                            </li>
-                            <li className='hover:text-gray200 text-colorWhite text-lg gap-x-2'>
-                                <Link href="/policy">
-                                    Editorial Policy
-                                </Link>
-                            </li>
-                            <li className='hover:text-gray200 text-colorWhite text-lg gap-x-2'>
-                                <Link href="/contact">
-                                    Contact Us
-                                </Link>
-                            </li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h5 className="text-2xl font-bold text-colorBlack mb-4">Contact Information</h5>
-                        <ul className="space-y-3">
-                            <li className='hover:text-gray200 text-colorWhite text-lg gap-x-2'>
-                                <div className='flex items-start gap-x-3'>
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6 mt-1">
-                                        <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                                        <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
-                                    </svg>
-                                    <span className='break-words'>
-                                        9 Huron Street, Takapuna, Auckland 0622
-                                    </span>
-                                </div>
-                            </li>
-                            <li className='hover:text-gray200 text-colorWhite text-lg gap-x-2'>
-                                <div className='flex items-center gap-x-3'>
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5">
-                                        <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
-                                    </svg>
-                                    <a href="tel:+64274830668">+64 27 483 0668</a>
-                                </div>
-                            </li>
-                            <li className='hover:text-gray200 text-colorWhite text-lg gap-x-2'>
-                                <div className='flex items-center gap-x-3'>
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6">
-                                        <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
-                                    </svg>
-                                    <a href="mailto:info@chowluckclub.com">info@chowluckclub.com</a>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                    <div className='flex flex-col gap-4'>
-                        <div className='text-center'>
-                            <div className="order-2 col-span-2 mt-8 mb-8 md:order-1 md:col-span-2 md:mt-0 md:mb-0">
-                                <Title>Follow us</Title>
-                                <FollowUs />
-                            </div>
-                        </div>
-                        <div className='flex justify-center'>
-                            <div className="inline-flex items-center gap-3 rounded-xl px-4 py-2">
-                                <a href="https://apps.apple.com/nz/app/chowluckcard/id6744236704">
-                                    <Image src="/appstore.svg" width={200} height={50} alt="appstore" className='object-contain'/>
-                                </a>
-                                <a href="https://play.google.com/store/apps/details?id=com.chowluckclub.clcs">
-                                    <Image src="/googleplay.webp" width={200} height={50} alt="googleplay" className='object-contain'/>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+  return (
+    <footer className="mt-16 bg-ink text-white">
+      <div className="mx-auto grid max-w-8xl gap-10 px-4 py-12 md:grid-cols-2 lg:grid-cols-4 lg:py-16">
+        <div>
+          <Image
+            src="/brand/footer-logo.png"
+            alt="Chow Luck Club"
+            width={220}
+            height={122}
+            className="h-24 w-auto md:h-28"
+          />
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/80">
+            Auckland food, events, and local stories from Chow Luck Club.
+          </p>
+        </div>
+        <div>
+          <h5 className="mb-4 text-lg font-semibold text-brand">Explore</h5>
+          <ul className="space-y-2 text-sm text-white/85">
+            <li>
+              <Link href="/food" className="hover:text-brand">
+                Food
+              </Link>
+            </li>
+            <li>
+              <Link href="/lifestyle" className="hover:text-brand">
+                Lifestyle
+              </Link>
+            </li>
+            <li>
+              <Link href="/gallery" className="hover:text-brand">
+                Gallery
+              </Link>
+            </li>
+            <li>
+              <Link href="/events" className="hover:text-brand">
+                Events
+              </Link>
+            </li>
+            <li>
+              <Link href="/about" className="hover:text-brand">
+                About Us
+              </Link>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h5 className="mb-4 text-lg font-semibold text-brand">Contact</h5>
+          <ul className="space-y-3 text-sm text-white/85">
+            <li>2/138 Hurstmere Road, Takapuna, Auckland, 0622, New Zealand</li>
+            <li>
+              <a href="tel:+64274830668" className="hover:text-brand">
+                +64 27 483 0668
+              </a>
+            </li>
+            <li>
+              <a href="mailto:info@chowluckclub.com" className="hover:text-brand">
+                info@chowluckclub.com
+              </a>
+            </li>
+            <li>
+              <Link href="/advertising" className="hover:text-brand">
+                Advertising
+              </Link>
+            </li>
+            <li>
+              <Link href="/policy" className="hover:text-brand">
+                Editorial Policy
+              </Link>
+            </li>
+          </ul>
+        </div>
+        <div className="flex flex-col gap-5">
+          <div>
+            <h5 className="mb-4 text-lg font-semibold text-brand">Follow us</h5>
+            <div className="flex items-center gap-3">
+              {FOLLOW_LINKS.map(link => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-6 w-6 items-center justify-center">
+                  <Image
+                    src={link.src}
+                    width={24}
+                    height={24}
+                    alt={link.alt}
+                    className="h-6 w-6 brightness-0 invert"
+                  />
+                </a>
+              ))}
             </div>
-            <div className='py-4 flex flex-col md:flex-row items-center justify-between gap-4 mx-auto max-w-8xl px-4'>
-                <span className="hover:text-gray200 inline-flex gap-x-2">{`©Chow Luck Club ` + new Date().getFullYear()}</span>
-                <Link className=" hover:text-gray200 ml-2 inline-flex gap-x-2" href="/terms">
-                    T&Cs / Privacy Policy
-                </Link>
-            </div>
-        </FooterColor>
-    )
-}
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <a href="https://apps.apple.com/nz/app/chowluckcard/id6744236704">
+              <Image
+                src="/appstore-white.svg"
+                width={126}
+                height={42}
+                alt="Download on the App Store"
+                className="h-[42px] w-auto"
+              />
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=com.chowluckclub.clcs">
+              <Image
+                src="/googleplay-white.svg"
+                width={142}
+                height={42}
+                alt="Get it on Google Play"
+                className="h-[42px] w-auto"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-8xl flex-col items-center justify-between gap-3 px-4 py-4 text-sm text-white/70 md:flex-row">
+          <span>{`© Chow Luck Club ${new Date().getFullYear()}`}</span>
+          <Link href="/terms" className="hover:text-brand">
+            T&Cs / Privacy Policy
+          </Link>
+        </div>
+      </div>
+    </footer>
+  );
+};
 
-export default V2Footer
+export default V2Footer;

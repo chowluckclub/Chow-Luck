@@ -6,7 +6,7 @@ const dotenv = require('dotenv');
 async function callContentful(query, variables) {
   try {
     const data = await fetch(
-      `https://graphql.contentful.com/content/v1/spaces/${process.env.CONTENTFUL_SPACE_ID}`,
+      `https://graphql.contentful.com/content/v1/spaces/${process.env.CONTENTFUL_SPACE_ID || process.env.NEXT_PUBLIC_CONTENTFUL_SPACE_ID}`,
       {
         method: 'POST',
         headers: {

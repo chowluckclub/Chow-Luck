@@ -3,9 +3,9 @@
     "allowJs": true,
     "allowSyntheticDefaultImports": true,
     "resolveJsonModule": true,
-    "jsx": "preserve",
+    "jsx": "react-jsx",
     "module": "esnext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "noEmit": true,
     "preserveConstEnums": true,
     "removeComments": false,
@@ -26,10 +26,6 @@
         "./public/assets/svg/*"
       ]
     },
-    "typeRoots": [
-      "./@types",
-      "./node_modules/@types"
-    ],
     "lib": [
       "dom",
       "dom.iterable",
@@ -51,8 +47,8 @@
   "include": [
     "**/*.ts",
     "**/*.tsx",
-    "@types/**/*.d.ts",
-    "scripts/build-search.js",
-    ".next/types/**/*.ts"
-, "src/app/api/hello/route.js"  ]
+    ".next/types/**/*.ts",
+    "next-env.d.ts",
+    ".next/dev/types/**/*.ts"
+  ]
 }

@@ -1,53 +1,89 @@
+'use client';
+
 import { useContentfulInspectorMode } from '@contentful/live-preview/react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { HTMLProps } from 'react';
 import { twMerge } from 'tailwind-merge';
 
-import { ArticleAuthor } from '@src/components/features/article/ArticleAuthor';
 import { CtfImage } from '@src/components/features/contentful';
 import { FormatDate } from '@src/components/shared/format-date';
 import { PageBlogPostFieldsFragment } from '@src/lib/__generated/sdk';
+import { rewriteCompanyContactText } from '@src/lib/companyContact';
+
+import { getLocalArticleCover } from './localArticleCovers';
 
 interface ArticleTileProps extends HTMLProps<HTMLDivElement> {
   article: PageBlogPostFieldsFragment;
 }
 
+const categoryLabel = (article: PageBlogPostFieldsFragment) => {
+  if (article.blogPostType) {
+    return article.blogPostType;
+  }
+  if (article.cuisineType?.filter(Boolean).length) {
+    return article.cuisineType.filter(Boolean)[0];
+  }
+  return 'Story';
+};
+
 export const ArticleTile = ({ article, className }: ArticleTileProps) => {
   const { title, publishedDate } = article;
   const inspectorProps = useContentfulInspectorMode({ entryId: article.sys.id });
+  const localCover = getLocalArticleCover(article.slug);
+  const coverClassName =
+    'aspect-[16/10] w-full object-cover transition duration-300 group-hover:scale-[1.03]';
 
   return (
-    <Link className="flex flex-col" href={`/${article.slug}`}>
-      <div
-        className={twMerge(
-          'flex flex-1 flex-col overflow-hidden rounded-2xl border border-gray300 shadow-lg',
-          className,
-        )}>
-        {article.featuredImage && (
-          <div {...inspectorProps({ fieldId: 'featuredImage' })}>
-            <CtfImage
-              nextImageProps={{ className: 'object-cover aspect-[16/10] w-full' }}
-              {...article.featuredImage}
-            />
+    <Link className="group flex flex-col" href={`/${article.slug}`}>
+      <article className={twMerge('flex h-full flex-col', className)}>
+        {localCover || article.featuredImage ? (
+          <div
+            className="overflow-hidden rounded-2xl bg-gray200"
+            {...inspectorProps({ fieldId: 'featuredImage' })}>
+            {localCover ? (
+              <Image
+                src={localCover.src}
+                alt={localCover.alt}
+                width={localCover.width}
+                height={localCover.height}
+                className={coverClassName}
+              />
+            ) : (
+              article.featuredImage && (
+                <CtfImage
+                  nextImageProps={{
+                    className: coverClassName,
+                  }}
+                  {...article.featuredImage}
+                />
+              )
+            )}
           </div>
-        )}
-        <div className="flex flex-1 flex-col py-3 px-4 md:px-5 md:py-4 lg:px-7 lg:py-5">
+        ) : null}
+        <div className="flex flex-1 flex-col pt-4">
+          <span className="clc-chip w-fit">{categoryLabel(article)}</span>
           {title && (
-            <p className="h3 mb-2 text-gray800 md:mb-3" {...inspectorProps({ fieldId: 'title' })}>
+            <h3
+              className="mt-3 text-xl font-semibold leading-snug text-ink group-hover:text-cocoa"
+              {...inspectorProps({ fieldId: 'title' })}>
               {title}
-            </p>
+            </h3>
           )}
-
-          <div className="mt-auto flex items-center">
-            <ArticleAuthor article={article} />
-            <div
-              className={twMerge('ml-auto pl-2 text-sm text-gray600')}
-              {...inspectorProps({ fieldId: 'publishedDate' })}>
+          {article.shortDescription ? (
+            <p className="mt-2 line-clamp-2 text-sm text-gray600 md:text-base">
+              {rewriteCompanyContactText(article.shortDescription)}
+            </p>
+          ) : null}
+          <div className="mt-3 flex items-center gap-2 text-sm text-gray500">
+            {article.author?.name ? <span>{article.author.name}</span> : null}
+            {article.author?.name && publishedDate ? <span aria-hidden="true">·</span> : null}
+            <span {...inspectorProps({ fieldId: 'publishedDate' })}>
               <FormatDate date={publishedDate} />
-            </div>
+            </span>
           </div>
         </div>
-      </div>
+      </article>
     </Link>
   );
 };

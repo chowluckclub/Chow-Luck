@@ -13,10 +13,10 @@
   }
   
   .modalContent {
-    background: white;
+    background: #f7f1e8;
     padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(59, 35, 19, 0.18);
     width: 90%;
     max-width: 700px;
     height: auto;
@@ -28,6 +28,7 @@
     float: right;
     border: none;
     background: none;
+    color: #3b2313;
     font-size: 1.5rem;
     cursor: pointer;
   }
@@ -44,7 +45,7 @@
   
   .hitCard {
     background-color: #fff;
-    border-radius: 8px;
+    border-radius: 6px;
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     padding: 20px;
     margin-bottom: 10px;
@@ -60,15 +61,16 @@
     display: inline-block;
     padding: 10px 15px;
     margin-top: 10px;
-    background-color: #007bff;
-    color: white;
-    border-radius: 5px;
+    background-color: #ef9c42;
+    color: #3b2313;
+    border-radius: 15px;
     text-decoration: none;
     font-weight: bold;
   }
   
   .readMoreLink:hover {
-    background-color: #0056b3;
+    background-color: #603813;
+    color: white;
   }
   
   .searchForm {
@@ -81,7 +83,7 @@
     flex-grow: 1; /* Allows the input to expand and fill the available space */
     padding: 12px 20px; /* Increased padding for a better visual appearance */
     border: 2px solid #ddd; /* Softer border color */
-    border-radius: 8px;
+    border-radius: 6px;
     font-size: 16px;
     outline: none;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Soft shadow for depth */
@@ -89,23 +91,35 @@
   }
   
   .searchInput:focus {
-    border-color: #0056b3; /* Focus color changed for better visibility */
+    border-color: #ef9c42;
     box-shadow: 0 2px 5px rgba(0,0,0,0.2); /* Enhanced shadow on focus */
+  }
+
+  .searchInput::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 14px;
+    width: 14px;
+    cursor: pointer;
+    background: #603813;
+    mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='black' d='M3.2 3.2a.75.75 0 0 1 1.06 0L8 6.94l3.74-3.74a.75.75 0 1 1 1.06 1.06L9.06 8l3.74 3.74a.75.75 0 1 1-1.06 1.06L8 9.06l-3.74 3.74a.75.75 0 0 1-1.06-1.06L6.94 8 3.2 4.26a.75.75 0 0 1 0-1.06z'/></svg>") center / contain no-repeat;
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='black' d='M3.2 3.2a.75.75 0 0 1 1.06 0L8 6.94l3.74-3.74a.75.75 0 1 1 1.06 1.06L9.06 8l3.74 3.74a.75.75 0 1 1-1.06 1.06L8 9.06l-3.74 3.74a.75.75 0 0 1-1.06-1.06L6.94 8 3.2 4.26a.75.75 0 0 1 0-1.06z'/></svg>") center / contain no-repeat;
   }
   
   .searchButton {
     padding: 12px 20px; /* Padding adjusted to match the input */
-    background-color: #007bff;
-    color: white;
-    border: 2px solid #007bff;
+    background-color: #ef9c42;
+    color: #3b2313;
+    border: 2px solid #ef9c42;
     border-left: none; /* Makes the button flush with the input */
-    border-radius: 0 8px 8px 0;
+    border-radius: 0 6px 6px 0;
     cursor: pointer;
     font-size: 16px;
     transition: background-color 0.3s; /* Smooth transition for hover effect */
   }
   
   .searchButton:hover {
-    background-color: #0056b3;
+    background-color: #603813;
+    color: white;
   }
   

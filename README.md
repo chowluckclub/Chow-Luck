@@ -13,10 +13,10 @@ Chow Luck Club is a digital platform designed to help users discover great resta
 
 ## Tech Stack
 
-- **Frontend Framework**: Next.js
+- **Frontend Framework**: Next.js App Router
 - **Styling**:
   - Styled Components
-  - Tailwind CSS
+  - Tailwind CSS v4
 - **Image Optimization**: Next.js Image Component
 - **Type Safety**: TypeScript
 
@@ -24,8 +24,8 @@ Chow Luck Club is a digital platform designed to help users discover great resta
 
 ### Prerequisites
 
-- Node.js (v20 or higher)
-- yarn
+- Node.js (v20.9 or higher)
+- pnpm
 
 ## Social Media
 

@@ -1,3 +1,5 @@
+'use client';
+
 /* eslint-disable import/no-unresolved */
 import { Pagination, Autoplay } from 'swiper/modules';
 import { CtfImage } from '@src/components/features/contentful';
@@ -14,10 +16,10 @@ const Partners = (props: props) => {
     const partners = props.partners
     return (
         <>
-            <div className='flex gap-[25px] items-center mb-10'>
-                <div className='bg-[#FEAB01] flex-1 h-[2px]'></div>
-                <div className='mt-[-0.3em] mb-[-0.4em] text-2xl font-bold capitalize'>Our Partners</div>
-                <div className='bg-[#FEAB01] flex-1 h-[2px]'></div>
+            <div className='mb-10 flex items-center gap-[25px]'>
+                <div className='h-[0.75px] flex-1 bg-ink'></div>
+                <div className='text-2xl font-bold uppercase text-ink'>Our Partners</div>
+                <div className='h-[0.75px] flex-1 bg-ink'></div>
             </div>
             <Swiper
                 slidesPerView={1}

@@ -1,3 +1,5 @@
+'use client';
+
 import styled from 'styled-components';
 
 const StyledContainer = styled.div`
@@ -20,7 +22,7 @@ const StyledForm = styled.form`
   @media (max-width: 768px) {
     flex-direction: row;
   }
-  border-radius: 10px;
+  border-radius: 7.5px;
   background: #feab01ff;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 `;
@@ -28,10 +30,10 @@ const StyledForm = styled.form`
 const Input = styled.input`
   padding: 10px;
   width: 100%;
-  border-radius: 10px 10px 0px 0px;
+  border-radius: 7.5px 7.5px 0px 0px;
   text-align: center;
   @media (max-width: 768px) {
-    border-radius: 10px 0px 0px 10px;
+    border-radius: 7.5px 0px 0px 7.5px;
   }
   font-size: 14px;
 `;
@@ -45,10 +47,10 @@ const SubmitButton = styled.input`
   padding: 10px 20px;
   color: white;
   border: none;
-  border-radius: 0px 0px 5px 5px;
+  border-radius: 0px 0px 3.75px 3.75px;
   font-size: 16px;
   @media (max-width: 768px) {
-    border-radius: 0px 5px 5px 0px;
+    border-radius: 0px 3.75px 3.75px 0px;
   }
   cursor: pointer;
   transition: background-color 0.3s ease;

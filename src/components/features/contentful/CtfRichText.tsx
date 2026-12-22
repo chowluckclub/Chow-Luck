@@ -2,6 +2,7 @@ import { documentToReactComponents, Options } from '@contentful/rich-text-react-
 import { BLOCKS, Document } from '@contentful/rich-text-types';
 
 import { ArticleImage } from '@src/components/features/article';
+import { rewriteCompanyContactDocument } from '@src/lib/companyContact';
 import { ComponentRichImage } from '@src/lib/__generated/sdk';
 
 export type EmbeddedEntryType = ComponentRichImage | null;
@@ -41,9 +42,10 @@ export const contentfulBaseRichTextOptions = ({ links }: ContentfulRichTextInter
 });
 
 export const CtfRichText = ({ json, links }: ContentfulRichTextInterface) => {
-  const baseOptions = contentfulBaseRichTextOptions({ links, json });
+  const rewritten = rewriteCompanyContactDocument(json) as Document;
+  const baseOptions = contentfulBaseRichTextOptions({ links, json: rewritten });
 
   return (
-    <article className="prose  max-w-none">{documentToReactComponents(json, baseOptions)}</article>
+    <article className="prose  max-w-none">{documentToReactComponents(rewritten, baseOptions)}</article>
   );
 };

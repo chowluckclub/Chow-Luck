@@ -1,1 +1,1 @@
-export * from './SeoFields';
+export { seoToMetadata } from '@src/lib/seo';

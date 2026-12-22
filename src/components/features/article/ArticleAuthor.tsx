@@ -1,3 +1,5 @@
+'use client';
+
 import { useContentfulInspectorMode } from '@contentful/live-preview/react';
 
 import { CtfImage } from '@src/components/features/contentful';
@@ -14,7 +16,7 @@ export const ArticleAuthor = ({ article }: ArticleAuthorProps) => {
   return (
     <div className="flex items-center">
       <div
-        className="mr-2 overflow-hidden rounded-full border border-blue500"
+        className="mr-2 overflow-hidden rounded-full border border-brand"
         {...inspectorProps({ fieldId: 'avatar' })}>
         {author?.avatar && (
           <CtfImage

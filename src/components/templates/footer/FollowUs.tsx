@@ -1,3 +1,5 @@
+'use client';
+
 import styled from 'styled-components';
 import Image from 'next/image';
 import facebook from './facebook.png';
@@ -50,43 +52,47 @@ const Link = styled.a`
   }
 `;
 
-const FollowUs = () => (
-  <Container>
-    <LinksGrid>
-      <LinkContainer>
-        <LinkText>
-          <a href="https://www.facebook.com/chowluckclub" target="_blank" rel="noopener noreferrer">
-            <Image src={facebook} width={24} height={24} alt="facebook" />
-          </a>
-        </LinkText>
-      </LinkContainer>
+const FollowUs = ({ invert = false }: { invert?: boolean }) => {
+  const iconClass = invert ? 'brightness-0 invert' : undefined;
 
-      <LinkContainer>
-        <LinkText>
-          <a href="https://www.tiktok.com/@chowluckclub" target="_blank" rel="noopener noreferrer">
-            <Image src={tiktok} width={24} height={24} alt="tiktok" />
-          </a>
-        </LinkText>
-      </LinkContainer>
-      <LinkContainer>
-        <LinkText>
-          <a
-            href="https://www.instagram.com/chowluckclub"
-            target="_blank"
-            rel="noopener noreferrer">
-            <Image src={instagram} width={24} height={24} alt="instagram" />
-          </a>
-        </LinkText>
-      </LinkContainer>
-      <LinkContainer>
-        <LinkText>
-          <a href="https://www.youtube.com/@chowluckclub" target="_blank" rel="noopener noreferrer">
-            <Image src={youtube} width={24} height={24} alt="youtube" />
-          </a>
-        </LinkText>
-      </LinkContainer>
-    </LinksGrid>
-  </Container>
-);
+  return (
+    <Container>
+      <LinksGrid>
+        <LinkContainer>
+          <LinkText>
+            <a href="https://www.facebook.com/chowluckclub" target="_blank" rel="noopener noreferrer">
+              <Image src={facebook} width={24} height={24} alt="facebook" className={iconClass} />
+            </a>
+          </LinkText>
+        </LinkContainer>
+
+        <LinkContainer>
+          <LinkText>
+            <a href="https://www.tiktok.com/@chowluckclub" target="_blank" rel="noopener noreferrer">
+              <Image src={tiktok} width={24} height={24} alt="tiktok" className={iconClass} />
+            </a>
+          </LinkText>
+        </LinkContainer>
+        <LinkContainer>
+          <LinkText>
+            <a
+              href="https://www.instagram.com/chowluckclub"
+              target="_blank"
+              rel="noopener noreferrer">
+              <Image src={instagram} width={24} height={24} alt="instagram" className={iconClass} />
+            </a>
+          </LinkText>
+        </LinkContainer>
+        <LinkContainer>
+          <LinkText>
+            <a href="https://www.youtube.com/@chowluckclub" target="_blank" rel="noopener noreferrer">
+              <Image src={youtube} width={24} height={24} alt="youtube" className={iconClass} />
+            </a>
+          </LinkText>
+        </LinkContainer>
+      </LinksGrid>
+    </Container>
+  );
+};
 
 export default FollowUs;

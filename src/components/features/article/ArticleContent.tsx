@@ -1,3 +1,5 @@
+'use client';
+
 import { useContentfulInspectorMode } from '@contentful/live-preview/react';
 
 import { CtfRichText } from '@src/components/features/contentful';
