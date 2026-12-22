@@ -18,7 +18,7 @@ const Partners = (props: props) => {
         <>
             <div className='mb-10 flex items-center gap-[25px]'>
                 <div className='h-[2px] flex-1 bg-brand'></div>
-                <div className='text-2xl font-bold capitalize text-ink'>Our Partners</div>
+                <div className='text-2xl font-bold uppercase text-ink'>Our Partners</div>
                 <div className='h-[2px] flex-1 bg-brand'></div>
             </div>
             <Swiper

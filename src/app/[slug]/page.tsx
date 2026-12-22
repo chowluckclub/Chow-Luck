@@ -83,7 +83,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       </Container>
       {relatedPosts.length ? (
         <Container className="my-8 max-w-5xl">
-          <h2 className="mb-4 md:mb-6">Related articles</h2>
+          <h2 className="mb-4 uppercase md:mb-6">Related articles</h2>
           <ArticleTileGrid className="md:grid-cols-2" articles={relatedPosts} />
         </Container>
       ) : null}
