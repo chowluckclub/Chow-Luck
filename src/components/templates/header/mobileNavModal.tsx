@@ -10,10 +10,10 @@ const links = [
   { href: 'https://eatropolis.co.nz/', label: 'Eatropolis', external: true },
   { href: '/food', label: 'Food' },
   { href: '/lifestyle', label: 'Lifestyle' },
-  { href: '/about', label: 'About' },
-  { href: '/gallery', label: 'Gallery' },
   { href: '/events', label: 'Events' },
-  { href: '/app', label: 'App' },
+  { href: '/gallery', label: 'Gallery' },
+  { href: '/app', label: 'CHOWLUCKCARD' },
+  { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ];
 

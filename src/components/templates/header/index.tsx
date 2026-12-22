@@ -34,7 +34,7 @@ const Header = () => {
           />
         </Link>
 
-        <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-4 lg:flex xl:gap-6" aria-label="Primary">
           <Link href="/" className={navLinkClass(pathname === '/')}>
             Home
           </Link>
@@ -82,17 +82,17 @@ const Header = () => {
               </>
             )}
           </Popover>
-          <Link href="/about" className={navLinkClass(pathname === '/about')}>
-            About
+          <Link href="/events" className={navLinkClass(pathname === '/events')}>
+            Events
           </Link>
           <Link href="/gallery" className={navLinkClass(pathname === '/gallery')}>
             Gallery
           </Link>
-          <Link href="/events" className={navLinkClass(pathname === '/events')}>
-            Events
-          </Link>
           <Link href="/app" className={navLinkClass(pathname === '/app')}>
-            App
+            CHOWLUCKCARD
+          </Link>
+          <Link href="/about" className={navLinkClass(pathname === '/about')}>
+            About
           </Link>
         </nav>
 
