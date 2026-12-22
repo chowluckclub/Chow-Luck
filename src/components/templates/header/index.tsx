@@ -94,7 +94,6 @@ const Header = () => {
           <Link href="/app" className={navLinkClass(pathname === '/app')}>
             App
           </Link>
-          <HeaderFollow />
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
@@ -116,6 +115,7 @@ const Header = () => {
           <HamburgerMenu />
         </div>
       </div>
+      <HeaderFollow />
       <Search isOpen={isSearchModalOpen} closeModal={() => setSearchModalOpen(false)} />
     </header>
   );
