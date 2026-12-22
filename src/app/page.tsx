@@ -8,7 +8,7 @@ import HomeBanner from '@src/components/shared/home/Banner';
 import NewsLetter from '@src/components/shared/home/NewsLetter';
 import Partners from '@src/components/shared/home/Partners';
 import { SectionHeading } from '@src/components/shared/section-heading';
-import { ComponentHomeBannerOrder, PageBlogPostOrder } from '@src/lib/__generated/sdk';
+import { PageBlogPostOrder } from '@src/lib/__generated/sdk';
 import { getContentfulContext } from '@src/lib/contentful';
 import { seoToMetadata } from '@src/lib/seo';
 
@@ -28,7 +28,7 @@ export default async function HomePage() {
   const page = landingPageData.pageLandingCollection?.items[0];
   const featuredSlug = page?.featuredBlogPost?.slug;
 
-  const [latestData, foodData, lifestyleData, homeBannerData, partnersCollection] = await Promise.all([
+  const [latestData, foodData, lifestyleData, partnersCollection] = await Promise.all([
     gqlClient.pageBlogPostCollection({
       limit: 7,
       locale,
@@ -50,11 +50,6 @@ export default async function HomePage() {
       where: { blogPostType_not: 'food', slug_not: featuredSlug },
       preview,
     }),
-    gqlClient.homeBanner({
-      locale,
-      preview,
-      order: ComponentHomeBannerOrder.SysFirstPublishedAtAsc,
-    }),
     gqlClient.ourPartners({ locale, preview }),
   ]);
 
@@ -69,7 +64,6 @@ export default async function HomePage() {
     .filter(post => !latestSlugs.has(post.slug))
     .slice(0, 3);
   const partners = partnersCollection.pageOurPartnersCollection?.items;
-  const homeBanners = homeBannerData.componentHomeBannerCollection?.items;
   const featuredRef = page?.featuredBlogPost;
   const featured = featuredSlug
     ? (await gqlClient.pageBlogPost({ slug: featuredSlug, locale, preview })).pageBlogPostCollection
@@ -81,7 +75,7 @@ export default async function HomePage() {
   return (
     <>
       <Container className="pt-6">
-        <HomeBanner homeBanners={(homeBanners || []).filter(Boolean)} />
+        <HomeBanner />
       </Container>
 
       <Container className="mt-10">
