@@ -8,6 +8,7 @@ import { useState } from 'react';
 
 import Search from '@src/components/features/Search';
 import HamburgerMenu from './hamburgerMenu';
+import HeaderFollow from './HeaderFollow';
 
 const navLinkClass = (active: boolean) =>
   `text-sm font-semibold tracking-wide transition ${
@@ -93,6 +94,7 @@ const Header = () => {
           <Link href="/app" className={navLinkClass(pathname === '/app')}>
             App
           </Link>
+          <HeaderFollow />
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
