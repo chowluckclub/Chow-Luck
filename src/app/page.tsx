@@ -75,27 +75,29 @@ export default async function HomePage() {
     <>
       <Container className="mt-10">
         <SectionHeading title="Featured story" />
-        <Link href={`/${featured.slug}`} className="group grid overflow-hidden rounded-3xl bg-white shadow-sm lg:grid-cols-2">
-          <div className="bg-gray200">
-            {featured.featuredImage ? (
-              <CtfImage
-                nextImageProps={{
-                  className: 'h-full min-h-[240px] w-full object-cover lg:min-h-[420px]',
-                  priority: true,
-                }}
-                {...featured.featuredImage}
-              />
-            ) : null}
-          </div>
-          <div className="flex flex-col justify-center px-6 py-8 lg:px-12">
+        <Link
+          href={`/${featured.slug}`}
+          className="group relative block min-h-[420px] overflow-hidden rounded-3xl bg-ink shadow-sm md:min-h-[520px]">
+          {featured.featuredImage ? (
+            <CtfImage
+              nextImageProps={{
+                className: 'absolute inset-0 h-full w-full object-cover',
+                priority: true,
+                sizes: '100vw',
+              }}
+              {...featured.featuredImage}
+            />
+          ) : null}
+          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/75 to-ink/20" />
+          <div className="relative flex min-h-[420px] flex-col justify-end px-6 py-8 md:min-h-[520px] lg:px-12 lg:py-12">
             <span className="clc-chip w-fit">
               {'blogPostType' in featured && typeof featured.blogPostType === 'string'
                 ? featured.blogPostType
                 : 'Featured'}
             </span>
-            <h1 className="mt-4 text-3xl md:text-4xl group-hover:text-cocoa">{featured.title}</h1>
+            <h1 className="mt-4 max-w-3xl text-3xl text-cream md:text-5xl">{featured.title}</h1>
             {featured.shortDescription ? (
-              <p className="mt-4 text-gray600">{featured.shortDescription}</p>
+              <p className="mt-4 max-w-2xl text-cream/90">{featured.shortDescription}</p>
             ) : null}
             <span className="clc-btn mt-6 w-fit">Read the story</span>
           </div>
