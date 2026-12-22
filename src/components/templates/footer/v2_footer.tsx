@@ -10,11 +10,11 @@ const V2Footer = () => {
       <div className="mx-auto grid max-w-8xl gap-10 px-4 py-12 md:grid-cols-2 lg:grid-cols-4 lg:py-16">
         <div>
           <Image
-            src="/brand/logo-lockup.png"
+            src="/brand/footer-logo.png"
             alt="Chow Luck Club"
-            width={180}
-            height={100}
-            className="h-20 w-auto"
+            width={220}
+            height={122}
+            className="h-24 w-auto md:h-28"
           />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/80">
             Auckland food, events, and local stories from Chow Luck Club.

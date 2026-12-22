@@ -22,7 +22,7 @@ export default function Modal({ closeModal }: { closeModal: () => void }) {
   return createPortal(
     <div className="fixed inset-0 z-[80] flex flex-col bg-cream px-6 py-6">
       <div className="flex items-center justify-between">
-        <Image src="/brand/logo-lockup.png" alt="Chow Luck Club" width={140} height={78} className="h-12 w-auto" />
+        <Image src="/brand/header-logo.png" alt="Chow Luck Club" width={280} height={40} className="h-9 w-auto max-w-[16rem]" />
         <button type="button" onClick={closeModal} className="rounded-full p-2 text-ink" aria-label="Close menu">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M6 6l12 12M18 6L6 18" />

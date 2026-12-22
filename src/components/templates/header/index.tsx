@@ -22,13 +22,13 @@ const Header = () => {
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-gray200 bg-cream/95 backdrop-blur">
       <div className="mx-auto flex h-[4.75rem] max-w-8xl items-center justify-between gap-4 px-4 md:h-[5.5rem]">
-        <Link href="/" className="flex shrink-0 items-center" aria-label="Chow Luck Club home">
+        <Link href="/" className="flex min-w-0 items-center" aria-label="Chow Luck Club home">
           <Image
-            src="/brand/logo-lockup.png"
+            src="/brand/header-logo.png"
             alt="Chow Luck Club"
-            width={168}
-            height={93}
-            className="h-12 w-auto md:h-16"
+            width={320}
+            height={45}
+            className="h-7 w-auto max-w-[9.5rem] sm:h-8 sm:max-w-[12.5rem] md:h-10 md:max-w-[22rem]"
             priority
           />
         </Link>
@@ -88,7 +88,7 @@ const Header = () => {
           </Link>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={() => setSearchModalOpen(true)}
@@ -99,9 +99,11 @@ const Header = () => {
               <path d="M20 20l-3.5-3.5" />
             </svg>
           </button>
-          <Link href="/contact" className="clc-btn hidden md:inline-flex">
-            Contact
-          </Link>
+          <span className="hidden md:contents">
+            <Link href="/contact" className="clc-btn">
+              Contact
+            </Link>
+          </span>
           <HamburgerMenu />
         </div>
       </div>
