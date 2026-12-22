@@ -20,7 +20,7 @@ const Header = () => {
   const blogsActive = pathname === '/food' || pathname === '/lifestyle';
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-gray200 bg-cream/95 backdrop-blur">
+    <header className="fixed inset-x-0 top-0 z-40 border-b-[0.075px] border-brand bg-cream/95 backdrop-blur">
       <div className="mx-auto flex h-[4.75rem] max-w-8xl items-center justify-between gap-4 px-4 md:h-[5.5rem]">
         <Link href="/" className="flex min-w-0 items-center" aria-label="Chow Luck Club home">
           <Image
