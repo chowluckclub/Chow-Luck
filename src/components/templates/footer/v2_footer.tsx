@@ -79,7 +79,7 @@ const V2Footer = () => {
         <div className="flex flex-col gap-5">
           <div>
             <h5 className="mb-4 text-lg font-semibold text-brand">Follow us</h5>
-            <FollowUs />
+            <FollowUs invert />
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <a href="https://apps.apple.com/nz/app/chowluckcard/id6744236704">

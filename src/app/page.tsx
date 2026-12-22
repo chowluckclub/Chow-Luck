@@ -37,14 +37,14 @@ export default async function HomePage() {
       preview,
     }),
     gqlClient.pageBlogPostCollection({
-      limit: 3,
+      limit: 9,
       locale,
       order: PageBlogPostOrder.PublishedDateDesc,
       where: { blogPostType: 'food', slug_not: featuredSlug },
       preview,
     }),
     gqlClient.pageBlogPostCollection({
-      limit: 3,
+      limit: 9,
       locale,
       order: PageBlogPostOrder.PublishedDateDesc,
       where: { blogPostType_not: 'food', slug_not: featuredSlug },
@@ -58,9 +58,16 @@ export default async function HomePage() {
     gqlClient.ourPartners({ locale, preview }),
   ]);
 
-  const latestPosts = (latestData.pageBlogPostCollection?.items || []).filter(Boolean);
-  const foodPosts = (foodData.pageBlogPostCollection?.items || []).filter(Boolean);
-  const lifestylePosts = (lifestyleData.pageBlogPostCollection?.items || []).filter(Boolean);
+  const latestPosts = (latestData.pageBlogPostCollection?.items || []).filter(Boolean).slice(0, 6);
+  const latestSlugs = new Set(latestPosts.map(post => post.slug));
+  const foodPosts = (foodData.pageBlogPostCollection?.items || [])
+    .filter(Boolean)
+    .filter(post => !latestSlugs.has(post.slug))
+    .slice(0, 3);
+  const lifestylePosts = (lifestyleData.pageBlogPostCollection?.items || [])
+    .filter(Boolean)
+    .filter(post => !latestSlugs.has(post.slug))
+    .slice(0, 3);
   const partners = partnersCollection.pageOurPartnersCollection?.items;
   const homeBanners = homeBannerData.componentHomeBannerCollection?.items;
   const featuredRef = page?.featuredBlogPost;
@@ -107,8 +114,8 @@ export default async function HomePage() {
       </Container>
 
       <Container className="mt-14">
-        <SectionHeading title="Latest stories" href="/food" linkLabel="More food stories" />
-        <ArticleTileGrid articles={latestPosts.slice(0, 6)} />
+        <SectionHeading title="Latest stories" href="/food" linkLabel="View all" />
+        <ArticleTileGrid articles={latestPosts} />
       </Container>
 
       {foodPosts.length ? (
