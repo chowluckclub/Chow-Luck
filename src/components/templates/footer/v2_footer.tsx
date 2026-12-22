@@ -2,7 +2,18 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import FollowUs from './FollowUs';
+
+import facebook from './facebook.png';
+import instagram from './instagram.png';
+import tiktok from './tiktok.png';
+import youtube from './youtube.png';
+
+const FOLLOW_LINKS = [
+  { href: 'https://www.facebook.com/chowluckclub', src: facebook, alt: 'Facebook' },
+  { href: 'https://www.tiktok.com/@chowluckclub', src: tiktok, alt: 'TikTok' },
+  { href: 'https://www.instagram.com/chowluckclub', src: instagram, alt: 'Instagram' },
+  { href: 'https://www.youtube.com/@chowluckclub', src: youtube, alt: 'YouTube' },
+];
 
 const V2Footer = () => {
   return (
@@ -79,14 +90,43 @@ const V2Footer = () => {
         <div className="flex flex-col gap-5">
           <div>
             <h5 className="mb-4 text-lg font-semibold text-brand">Follow us</h5>
-            <FollowUs invert />
+            <div className="flex items-center gap-3">
+              {FOLLOW_LINKS.map(link => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-6 w-6 items-center justify-center">
+                  <Image
+                    src={link.src}
+                    width={24}
+                    height={24}
+                    alt={link.alt}
+                    className="h-6 w-6 brightness-0 invert"
+                  />
+                </a>
+              ))}
+            </div>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <a href="https://apps.apple.com/nz/app/chowluckcard/id6744236704">
-              <Image src="/appstore.svg" width={140} height={42} alt="Download on the App Store" />
+              <Image
+                src="/appstore-white.svg"
+                width={126}
+                height={42}
+                alt="Download on the App Store"
+                className="h-[42px] w-auto"
+              />
             </a>
             <a href="https://play.google.com/store/apps/details?id=com.chowluckclub.clcs">
-              <Image src="/googleplay.webp" width={140} height={42} alt="Get it on Google Play" />
+              <Image
+                src="/googleplay-white.svg"
+                width={142}
+                height={42}
+                alt="Get it on Google Play"
+                className="h-[42px] w-auto"
+              />
             </a>
           </div>
         </div>
