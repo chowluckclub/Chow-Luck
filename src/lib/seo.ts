@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 import { SeoFieldsFragment } from '@src/lib/__generated/sdk';
+import { rewriteCompanyContactText } from '@src/lib/companyContact';
 
 export function seoToMetadata(seo?: SeoFieldsFragment | null, path = '/'): Metadata {
   if (!seo) {
@@ -20,9 +21,11 @@ export function seoToMetadata(seo?: SeoFieldsFragment | null, path = '/'): Metad
         type: item?.contentType || undefined,
       })) || [];
 
+  const description = seo.pageDescription ? rewriteCompanyContactText(seo.pageDescription) : undefined;
+
   return {
     title: seo.pageTitle || undefined,
-    description: seo.pageDescription || undefined,
+    description,
     alternates: {
       canonical: url,
     },
@@ -35,13 +38,13 @@ export function seoToMetadata(seo?: SeoFieldsFragment | null, path = '/'): Metad
       locale: 'en_US',
       url,
       title: seo.pageTitle || undefined,
-      description: seo.pageDescription || undefined,
+      description,
       images,
     },
     twitter: {
       card: 'summary_large_image',
       title: seo.pageTitle || undefined,
-      description: seo.pageDescription || undefined,
+      description,
     },
   };
 }

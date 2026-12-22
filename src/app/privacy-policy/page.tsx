@@ -123,9 +123,9 @@ const Page = () => {
             aggregate. If you&quot;d like the Service Provider to delete User Provided Data that you have
             provided via the Application, please contact them at{' '}
             <a
-              href="mailto:app@chowluckclub.com"
+              href="mailto:info@chowluckclub.com"
               className="text-primary hover:underline">
-              app@chowluckclub.com
+              info@chowluckclub.com
             </a>{' '}
             and we will respond in a reasonable time. Please note that some or all of the User
             Provided Data may be required in order for the Application to function properly.
@@ -141,9 +141,9 @@ const Page = () => {
             servers. If you are a parent or guardian and you are aware that your child has provided
             personal information, please contact the Service Provider at{' '}
             <a
-              href="mailto:app@chowluckclub.com"
+              href="mailto:info@chowluckclub.com"
               className="text-primary hover:underline">
-              app@chowluckclub.com
+              info@chowluckclub.com
             </a>
             .
           </p>
@@ -187,9 +187,9 @@ const Page = () => {
             If you have any questions regarding privacy while using the Application, or have
             questions about the practices, please contact the Service Provider via email at
             <a
-              href="mailto:app@chowluckclub.com"
+              href="mailto:info@chowluckclub.com"
               className="text-primary hover:underline ml-2">
-              app@chowluckclub.com
+              info@chowluckclub.com
             </a>
             .
           </p>

@@ -29,9 +29,9 @@ const FloatingContact = () => {
           <a
             href="tel:+64274830668"
             className={`text-md font-bold transition-all duration-300 ${
-              hoveredPhone ? 'mr-10 w-24 opacity-100' : 'w-0 opacity-0'
+              hoveredPhone ? 'mr-4 w-40 opacity-100' : 'w-0 opacity-0'
             }`}>
-            <span className="w-full">+64274830668</span>
+            <span className="w-full whitespace-nowrap">+64 27 483 0668</span>
           </a>
         </button>
       </div>

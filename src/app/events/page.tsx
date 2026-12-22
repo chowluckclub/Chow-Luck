@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { CtfImage } from '@src/components/features/contentful';
 import NoData from '@src/components/features/noData';
 import { Container } from '@src/components/shared/container';
+import { rewriteCompanyContactText } from '@src/lib/companyContact';
 import { getContentfulContext } from '@src/lib/contentful';
 import { seoToMetadata } from '@src/lib/seo';
 
@@ -53,7 +54,9 @@ export default async function EventsPage() {
                   <div className="flex h-full flex-col justify-center gap-y-3">
                     <h2 className="mb-2 text-3xl font-bold text-ink">{item.title}</h2>
                     <div className="text-2xl font-bold text-brand">{item.amount}</div>
-                    <p className="text-gray600 mb-3 line-clamp-3 md:line-clamp-6">{item.description}</p>
+                    <p className="text-gray600 mb-3 line-clamp-3 md:line-clamp-6">
+                      {item.description ? rewriteCompanyContactText(item.description) : null}
+                    </p>
                     {item.location && (
                       <div className="text-lg">
                         <span className="font-bold">Location: </span>

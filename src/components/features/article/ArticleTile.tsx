@@ -9,6 +9,7 @@ import { twMerge } from 'tailwind-merge';
 import { CtfImage } from '@src/components/features/contentful';
 import { FormatDate } from '@src/components/shared/format-date';
 import { PageBlogPostFieldsFragment } from '@src/lib/__generated/sdk';
+import { rewriteCompanyContactText } from '@src/lib/companyContact';
 
 import { getLocalArticleCover } from './localArticleCovers';
 
@@ -70,7 +71,9 @@ export const ArticleTile = ({ article, className }: ArticleTileProps) => {
             </h3>
           )}
           {article.shortDescription ? (
-            <p className="mt-2 line-clamp-2 text-sm text-gray600 md:text-base">{article.shortDescription}</p>
+            <p className="mt-2 line-clamp-2 text-sm text-gray600 md:text-base">
+              {rewriteCompanyContactText(article.shortDescription)}
+            </p>
           ) : null}
           <div className="mt-3 flex items-center gap-2 text-sm text-gray500">
             {article.author?.name ? <span>{article.author.name}</span> : null}

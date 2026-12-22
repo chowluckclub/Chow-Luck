@@ -64,7 +64,7 @@ const V2Footer = () => {
         <div>
           <h5 className="mb-4 text-lg font-semibold text-brand">Contact</h5>
           <ul className="space-y-3 text-sm text-white/85">
-            <li>9 Huron Street, Takapuna, Auckland 0622</li>
+            <li>2/138 Hurstmere Road, Takapuna, Auckland, 0622, New Zealand</li>
             <li>
               <a href="tel:+64274830668" className="hover:text-brand">
                 +64 27 483 0668

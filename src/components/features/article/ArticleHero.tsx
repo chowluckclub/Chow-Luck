@@ -8,6 +8,7 @@ import { ArticleLabel } from '@src/components/features/article/ArticleLabel';
 import { CtfImage } from '@src/components/features/contentful';
 import { FormatDate } from '@src/components/shared/format-date';
 import { PageBlogPostFieldsFragment } from '@src/lib/__generated/sdk';
+import { rewriteCompanyContactText } from '@src/lib/companyContact';
 import ArticleSocialShare from './ArticleSocialShare';
 import { getLocalArticleCover } from './localArticleCovers';
 
@@ -69,7 +70,7 @@ export const ArticleHero = ({
         </h1>
         {shortDescription && (
           <p className="mt-4 text-gray600" {...inspectorProps({ fieldId: 'shortDescription' })}>
-            {shortDescription}
+            {rewriteCompanyContactText(shortDescription)}
           </p>
         )}
         <div className="mt-5 flex flex-wrap items-center gap-2 text-sm text-gray500">

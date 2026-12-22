@@ -148,7 +148,7 @@ const About = () => {
 
       <Paragraph>
         If you are interested to collaborate, email{' '}
-        <EmailLink href="mailto:bee@chowluckclub.com">bee@chowluckclub.com</EmailLink>
+        <EmailLink href="mailto:info@chowluckclub.com">info@chowluckclub.com</EmailLink>
       </Paragraph>
     </Container>
   );

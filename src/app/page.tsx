@@ -8,6 +8,7 @@ import NewsLetter from '@src/components/shared/home/NewsLetter';
 import Partners from '@src/components/shared/home/Partners';
 import { SectionHeading } from '@src/components/shared/section-heading';
 import { PageBlogPostOrder } from '@src/lib/__generated/sdk';
+import { rewriteCompanyContactText } from '@src/lib/companyContact';
 import { getContentfulContext } from '@src/lib/contentful';
 import { seoToMetadata } from '@src/lib/seo';
 
@@ -98,7 +99,7 @@ export default async function HomePage() {
               {featured.title}
             </h1>
             {featured.shortDescription ? (
-              <p className="mt-4 max-w-2xl text-cream/90">{featured.shortDescription}</p>
+              <p className="mt-4 max-w-2xl text-cream/90">{rewriteCompanyContactText(featured.shortDescription)}</p>
             ) : null}
             <span className="clc-btn mt-6 w-fit">Read the story</span>
           </div>
