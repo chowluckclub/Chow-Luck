@@ -37,6 +37,13 @@ const Header = () => {
           <Link href="/" className={navLinkClass(pathname === '/')}>
             Home
           </Link>
+          <a
+            href="https://eatropolis.co.nz/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={navLinkClass(false)}>
+            Eatropolis
+          </a>
           <Popover className="relative">
             {({ open, close }) => (
               <>

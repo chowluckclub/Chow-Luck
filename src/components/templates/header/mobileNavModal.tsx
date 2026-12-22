@@ -7,6 +7,7 @@ import FollowUs from '../footer/FollowUs';
 
 const links = [
   { href: '/', label: 'Home' },
+  { href: 'https://eatropolis.co.nz/', label: 'Eatropolis', external: true },
   { href: '/food', label: 'Food' },
   { href: '/lifestyle', label: 'Lifestyle' },
   { href: '/about', label: 'About' },
@@ -30,15 +31,27 @@ export default function Modal({ closeModal }: { closeModal: () => void }) {
         </button>
       </div>
       <nav className="mt-10 flex flex-1 flex-col gap-4 overflow-y-auto">
-        {links.map(link => (
-          <Link
-            key={link.href}
-            href={link.href}
-            onClick={closeModal}
-            className="text-3xl font-semibold text-ink hover:text-brand">
-            {link.label}
-          </Link>
-        ))}
+        {links.map(link =>
+          link.external ? (
+            <a
+              key={link.href}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={closeModal}
+              className="text-3xl font-semibold text-ink hover:text-brand">
+              {link.label}
+            </a>
+          ) : (
+            <Link
+              key={link.href}
+              href={link.href}
+              onClick={closeModal}
+              className="text-3xl font-semibold text-ink hover:text-brand">
+              {link.label}
+            </Link>
+          ),
+        )}
       </nav>
       <div className="pb-6">
         <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-cocoa">Follow us</p>
