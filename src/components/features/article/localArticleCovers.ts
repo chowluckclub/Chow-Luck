@@ -7,10 +7,10 @@ export type LocalArticleCover = {
 
 export const LOCAL_ARTICLE_COVERS: Record<string, LocalArticleCover> = {
   'eatropolis-brings-the-best-of-aucklands-food-scene-under-one-roof': {
-    src: '/brand/eatropolis-article-cover.jpg',
-    alt: 'Eatropolis culinary lineup',
-    width: 1920,
-    height: 1368,
+    src: '/brand/eatropolis-cover.jpg',
+    alt: 'Crowd outside the red Eatropolis arch',
+    width: 1024,
+    height: 682,
   },
 };
 
