@@ -88,18 +88,19 @@ export default async function HomePage() {
               {...featured.featuredImage}
             />
           ) : null}
-          <div className="absolute inset-0 bg-gradient-to-t from-brand/70 via-brand/40 to-transparent" />
           <div className="relative flex min-h-[420px] flex-col justify-end px-6 py-8 md:min-h-[520px] lg:px-12 lg:py-12">
-            <span className="inline-flex w-fit items-center rounded-full bg-cream px-2.5 py-1 text-2xs font-semibold uppercase tracking-widest text-ink">
+            <span className="clc-chip w-fit">
               {'blogPostType' in featured && typeof featured.blogPostType === 'string'
                 ? featured.blogPostType
                 : 'Featured'}
             </span>
-            <h1 className="mt-4 max-w-3xl text-3xl text-ink md:text-5xl">{featured.title}</h1>
+            <h1 className="mt-4 w-fit max-w-3xl bg-brand px-3 py-2 text-3xl leading-tight text-ink md:px-4 md:py-3 md:text-5xl">
+              {featured.title}
+            </h1>
             {featured.shortDescription ? (
-              <p className="mt-4 max-w-2xl text-ink">{featured.shortDescription}</p>
+              <p className="mt-4 max-w-2xl text-cream/90">{featured.shortDescription}</p>
             ) : null}
-            <span className="clc-btn-dark mt-6 w-fit">Read the story</span>
+            <span className="clc-btn mt-6 w-fit">Read the story</span>
           </div>
         </Link>
       </Container>
