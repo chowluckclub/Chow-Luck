@@ -15,7 +15,7 @@ const HeaderFollow = () => {
   return (
     <nav
       aria-label="Social media"
-      className="absolute right-0 top-full flex items-center gap-3 rounded-l-[18px] bg-black px-3 py-3 text-white">
+      className="absolute right-0 top-full flex items-center gap-3 rounded-l-[18px] bg-brand px-3 py-3 text-ink">
       {FOLLOW_LINKS.map(link => (
         <a
           key={link.href}
@@ -24,7 +24,7 @@ const HeaderFollow = () => {
           rel="noopener noreferrer"
           aria-label={link.alt}
           className="inline-flex h-6 w-6 items-center justify-center">
-          <Image src={link.src} width={24} height={24} alt="" className="h-6 w-6 brightness-0 invert" />
+          <Image src={link.src} width={24} height={24} alt="" className="h-6 w-6" />
         </a>
       ))}
       <a
@@ -43,7 +43,7 @@ const HeaderFollow = () => {
         rel="noopener noreferrer"
         aria-label="YouTube"
         className="inline-flex h-6 w-6 items-center justify-center">
-        <Image src={youtube} width={24} height={24} alt="" className="h-6 w-6 brightness-0 invert" />
+        <Image src={youtube} width={24} height={24} alt="" className="h-6 w-6" />
       </a>
     </nav>
   );
