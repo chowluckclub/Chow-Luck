@@ -9,15 +9,7 @@ import { CtfImage } from '@src/components/features/contentful';
 import { FormatDate } from '@src/components/shared/format-date';
 import { PageBlogPostFieldsFragment } from '@src/lib/__generated/sdk';
 import ArticleSocialShare from './ArticleSocialShare';
-
-const LOCAL_ARTICLE_COVERS: Record<string, { src: string; alt: string; width: number; height: number }> = {
-  'eatropolis-brings-the-best-of-aucklands-food-scene-under-one-roof': {
-    src: '/brand/eatropolis-cover.jpg',
-    alt: 'Eatropolis entrance at Shed 10',
-    width: 1024,
-    height: 682,
-  },
-};
+import { getLocalArticleCover } from './localArticleCovers';
 
 interface ArticleHeroProps {
   article: PageBlogPostFieldsFragment;
@@ -33,7 +25,7 @@ export const ArticleHero = ({
   const inspectorProps = useContentfulInspectorMode({ entryId: article.sys.id });
   const { title, shortDescription, publishedDate, slug } = article;
   const category = article.blogPostType || article.cuisineType?.filter(Boolean)[0] || 'Story';
-  const localCover = slug ? LOCAL_ARTICLE_COVERS[slug] : undefined;
+  const localCover = getLocalArticleCover(slug);
 
   return (
     <div
